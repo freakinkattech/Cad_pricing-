@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1724">
+    <meta name="description" content="A browser game about bringing a fictional data center online.">
+    <title>Night Shift — Data Center Ops</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="Night Shift home"><span class="brand-mark">N</span> NIGHT SHIFT</a>
+        <span class="topbar-tag">DATA CENTER OPERATIONS SIMULATOR</span>
+        <span class="shift-pill"><span class="live-dot"></span> SHIFT 01 · LIVE</span>
+    </header>
+
+    <main>
+        <section class="intro">
+            <div class="intro-copy">
+                <p class="eyebrow">INCIDENT 0042 &nbsp; / &nbsp; NEW FACILITY</p>
+                <h1>Bring the center <span>online.</span></h1>
+                <p class="lead">Your crew has one shift to wire, configure, and bring up a new data center. Every change costs time and budget. Make it count.</p>
+            </div>
+            <div class="mission-card">
+                <span class="mission-label">MISSION</span>
+                <strong>Launch the Northstar cluster</strong>
+                <span>Bring all 3 racks online. Keep services reachable and power within limits.</span>
+            </div>
+        </section>
+
+        <section class="command-strip" aria-label="Shift resources">
+            <div class="resource"><span class="resource-icon">$</span><div><span class="resource-label">REMAINING BUDGET</span><strong id="budget-value">$9,000</strong></div></div>
+            <div class="resource"><span class="resource-icon">◷</span><div><span class="resource-label">SHIFT ACTIONS</span><strong id="actions-value">12 <small>/ 12</small></strong></div></div>
+            <div class="resource"><span class="resource-icon">ϟ</span><div><span class="resource-label">CURRENT IT LOAD</span><strong id="load-value">0 <small>kW</small></strong></div></div>
+            <div class="resource"><span class="resource-icon">▤</span><div><span class="resource-label">DEVICES CONFIGURED</span><strong id="configured-value">0 <small>/ 9</small></strong></div></div>
+            <button id="diagnostics-button" class="diagnostics-button" type="button">RUN DIAGNOSTICS <span>↗</span></button>
+        </section>
+
+        <div class="workspace">
+            <section class="racks-section" aria-labelledby="racks-title">
+                <div class="section-heading">
+                    <div><p class="eyebrow">FLOOR 01 &nbsp; / &nbsp; ZONE A</p><h2 id="racks-title">Equipment racks</h2></div>
+                    <span class="rack-count">03 RACKS · 09 DEVICES</span>
+                </div>
+                <div id="rack-grid" class="rack-grid"></div>
+            </section>
+
+            <aside class="right-column">
+                <section id="diagnostics-panel" class="panel diagnostics-panel">
+                    <div class="panel-heading"><div><p class="eyebrow">SYSTEM CHECK</p><h2>Diagnostics</h2></div><span id="health-badge" class="health-badge">NOT RUN</span></div>
+                    <p class="panel-description">Run a check to see what's keeping the cluster offline.</p>
+                    <ul id="diagnostics-list" class="diagnostics-list"></ul>
+                    <div id="game-message" class="game-message" role="status" aria-live="polite">Configure each device, then run diagnostics to bring the center online.</div>
+                </section>
+
+                <section class="panel network-panel">
+                    <div class="panel-heading"><div><p class="eyebrow">NETWORK MAP</p><h2>Uplink path</h2></div></div>
+                    <div id="network-map" class="network-map"></div>
+                </section>
+
+                <section class="briefing">
+                    <span class="briefing-mark">i</span>
+                    <div><strong>Shift briefing</strong><p>Each device configuration uses one action. Correcting a device costs another action. Access switches need an uplink to the core, and every server must use its service VLAN.</p></div>
+                </section>
+            </aside>
+        </div>
+        <footer>FICTIONAL TRAINING SIMULATION · NO REAL INFRASTRUCTURE IS CONNECTED OR CONFIGURED</footer>
+    </main>
+    <script src="game.js"></script>
+</body>
+</html>
